@@ -6,15 +6,15 @@ set -euo pipefail
 remote=${REMOTE_PATH:-/}
 remote="/${remote#/}"
 if [[ ! $remote =~ ^/[a-zA-Z0-9._/-]*$ || "/$remote/" == */../* ]]; then
-    echo 'Ungültiger REMOTE_PATH. Erlaubt sind Buchstaben, Ziffern, Punkt, Bindestrich, Unterstrich und Slash, ohne .. als Pfadsegment.' >&2
+    echo 'Invalid REMOTE_PATH. Use letters, digits, dots, hyphens, underscores and slashes. Path segments must not equal ..' >&2
     exit 1
 fi
 if [[ ! $HTPASSWD_REMOTE_PATH =~ ^/[a-zA-Z0-9._/-]*\.htpasswd$ ]]; then
-    echo 'HTPASSWD_REMOTE_PATH muss der absolute Serverpfad zur .htpasswd sein.' >&2
+    echo 'HTPASSWD_REMOTE_PATH must be the absolute server path to .htpasswd.' >&2
     exit 1
 fi
 test -s "$CALENDAR_PATH" && test -s "$HTPASSWD_PATH" || {
-    echo 'Konfiguration oder Benutzerdatei fehlt oder ist leer.' >&2
+    echo 'The calendar configuration or password file is missing or empty.' >&2
     exit 1
 }
 root=$(dirname "$(realpath "$0")")

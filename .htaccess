@@ -1,0 +1,8 @@
+AuthType Basic
+AuthName "Betreuungskalender"
+AuthUserFile "__HTPASSWD_REMOTE_PATH__"
+Require valid-user
+
+<FilesMatch "^(calendar\.json|\.ht.*|publish(-ftp|-docker)?\.sh|[Ss][Pp][Ee][Cc]\.(txt|md))$">
+    Require all denied
+</FilesMatch>

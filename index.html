@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betreuungskalender</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="bar"><h1>Betreuung</h1><nav aria-label="Monatsnavigation">
+    <button id="back" aria-label="Voriger Monat">‹</button>
+    <button id="today" title="Zur heutigen Woche"></button>
+    <button id="next" aria-label="Nächster Monat">›</button>
+  </nav></div>
+  <div id="legend" aria-live="polite">Kalender werden geladen …</div>
+</header>
+<main aria-label="Betreuung nach Wochen" tabindex="0"></main>
+<dialog><form method="dialog"><button aria-label="Schließen">×</button></form><h2></h2><p></p></dialog>
+<script type="module" src="app.js"></script>
+</html>

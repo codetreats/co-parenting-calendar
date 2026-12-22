@@ -1,0 +1,8 @@
+calendar.json
+.htpasswd
+.idea/
+.env
+.env.*
+*.ics
+*.pem
+*.key

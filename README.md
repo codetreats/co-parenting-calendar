@@ -29,19 +29,19 @@ and green represent the father, mother and other caregivers in this example.
 
 You need three Google Calendar iCal feeds and an HTTPS server running PHP 8
 with cURL. The included deployment script uses Bash, lftp, explicit FTP over
-TLS and Apache 2.4 with `.htaccess` support. The browser loads the bundled
+TLS. The browser loads the bundled
 ical.js library locally. There is no JavaScript build step.
 
 1. Copy the [example configuration](SPEC.md#configuration) into a file named
    `calendar.json` outside the repository. Set the three calendar names,
    colors and feed URLs. Start with test calendars.
-2. Create an Apache password file outside the repository. Set the
+2. Configure access controls on the server. Set the
    [deployment variables](SPEC.md#ftp), then run `./publish.sh`.
 3. [Verify access controls](SPEC.md#verify-access-before-using-real-data)
    before switching to private feeds. For container deployments, see the
    [Docker instructions](SPEC.md#docker).
 
-**Privacy:** Keep private iCal URLs and password files out of version control.
+**Privacy** Keep private iCal URLs out of version control.
 Everyone who can access the proxy can read the full contents of all three
 feeds, including details that the calendar view does not display.
 

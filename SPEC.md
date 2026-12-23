@@ -64,9 +64,9 @@ and protect the application with authentication.
 
 ## Deployment
 
-Use HTTPS, Apache 2.4 with `.htaccess` support and `AllowOverride AuthConfig`,
-and PHP 8 with cURL. The supplied `.htaccess` is a template. Replace its
-`AuthUserFile` placeholder with the absolute path visible to Apache.
+Use HTTPS and PHP 8 with cURL. Configure access controls on the server.
+The application provides no authentication. Block direct HTTP access to
+`calendar.json` while allowing PHP to read it.
 
 ### FTP
 
@@ -81,30 +81,19 @@ support explicit FTP over TLS. Export the following variables and run
 | FTP_PASSWORD | FTP password |
 | REMOTE_PATH | Destination relative to the FTP root, such as `calendar` or `/calendar`. Defaults to `/` |
 | CALENDAR_PATH | Local path to the external `calendar.json` |
-| HTPASSWD_PATH | Local path to the Apache password file in htpasswd format |
-| HTPASSWD_REMOTE_PATH | Absolute path to the deployed `.htpasswd` as seen by Apache |
 
-For example, if the FTP root maps to `/var/www/html` and `REMOTE_PATH=calendar`,
-set `HTPASSWD_REMOTE_PATH=/var/www/html/calendar/.htpasswd`. Ask your hosting
-provider for the mapping if needed. Update both paths when moving the site.
-An incorrect password file path can prevent login.
-
-The script prepares a temporary copy, fills in the Apache path and creates
-the destination directory if needed. It uploads the access controls before
-the calendar data. Unrelated files already on the server remain in place.
+The script stages the application files and calendar configuration, creates
+the destination directory if needed and uploads the files over FTPS.
+Existing files outside the upload set remain in place.
 
 ### Docker
 
 For a manual deployment to a container named `app`, prepare the application
-files, `calendar.json` and `.htpasswd` in a temporary directory. If the server
-already handles authentication, omit the template `.htaccess` and retain any
-existing access controls. Use `docker cp` to copy the directory contents to
-`app:/var/www/html/betreuung`. The parent directory must exist. If using the
-template, set `AuthUserFile` to `/var/www/html/betreuung/.htpasswd`.
+files and `calendar.json` in a temporary directory. Use `docker cp` to copy
+the directory contents to `app:/var/www/html/betreuung`. The parent
+directory must exist.
 
 ### Verify access before using real data
 
-Test with sample data. Unauthenticated requests to the site and proxy must
-return HTTP 401. Direct requests for `calendar.json` and `.htpasswd` must be
-blocked even after login. If Apache ignores `.htaccess`, configure equivalent
-access rules on the server before uploading private data.
+Test with sample data. Verify that only authorized users can access the
+site and proxy and that nobody can download `calendar.json` over HTTP.
